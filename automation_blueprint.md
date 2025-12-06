@@ -1,0 +1,24 @@
+# Automation Blueprint – Churn Risk Pipeline
+
+- Script: run_analysis.py
+- Schedule: Runs every day at 06:00 AM via Windows Task Scheduler.
+- Inputs:
+  - USER_PROFILES.csv
+  - USAGE_LOGS.csv
+  - SUPPORT_TICKETS.csv
+  - BILLING_STATUS.csv
+  - All stored in E:\datathon\datathon\.
+- Process:
+  - Load and clean all four datasets.
+  - Left join from USER_PROFILES to create a master table.
+  - Compute Danger Zone metrics (current 7 days vs previous 7 days).
+  - Calculate Risk_Score (0–1) using usage drop, tickets, cancellation flag, payment flag, and subscription tier.
+  - Classify users into High / Medium / Low risk.
+  - Generate Primary_Reason for each user.
+  - Sort by Risk_Score (desc) then Monthly_Charge (desc).
+  - Export FinalRiskReport.csv and update Power BI dataset.
+- Outputs:
+  - FinalRiskReport.csv in the shared Retention folder.
+  - Updated Churn_Risk_Dashboard.pbix connected to FinalRiskReport.csv.
+- Notification:
+  - After the script runs, an email/Teams message is sent to the Retention Manager with a link to the latest report and dashboard.
